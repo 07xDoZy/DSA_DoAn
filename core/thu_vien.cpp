@@ -59,11 +59,9 @@ KetQua ThuVien::nap_hang_cho(const std::string& ma_tai_lieu, const std::string& 
     if (ma_thanh_vien.empty()) {
         return KetQua::DuLieuSai;
     }
-    HangCho* h = hang_cho_.tim(ma_tai_lieu);
-    if (h == nullptr) {
-        h = hang_cho_.them(ma_tai_lieu, HangCho());
-    }
-    return h->vao(ma_thanh_vien) ? KetQua::ThanhCong : KetQua::DaTrongHangCho;
+    return hang_cho_.dat_truoc(ma_tai_lieu, ma_thanh_vien) == KetQuaDatTruoc::ThanhCong
+               ? KetQua::ThanhCong
+               : KetQua::DaTrongHangCho;
 }
 
 void ThuVien::hoan_tat_nap() {
@@ -143,12 +141,8 @@ KetQua ThuVien::tra(const std::string& ma_phieu, LucNay luc, PhieuMuon* phieu_tr
     gan_day_.ghi_nhan(tl->ma, ThaoTac::Tra, luc.giay);
 
     // Có người chờ: bản vừa trả chuyển ngay cho người đầu hàng.
-    HangCho* h = hang_cho_.tim(tl->ma);
     std::string nguoi_tiep;
-    if (h != nullptr && h->lay_ra(nguoi_tiep)) {
-        if (h->rong()) {
-            hang_cho_.xoa(tl->ma);
-        }
+    if (hang_cho_.tra_ve_nguoi_dau(tl->ma, nguoi_tiep)) {
         cho_muon(*tl, nguoi_tiep, luc, phieu_trao_tiep);
     }
     return KetQua::ThanhCong;
@@ -168,8 +162,7 @@ KetQua ThuVien::gia_han(const std::string& ma_phieu, int so_ngay, int hom_nay) {
     if (hom_nay > p->han_tra) {
         return KetQua::QuaHan;
     }
-    const HangCho* h = hang_cho_.tim(p->ma_tai_lieu);
-    if (h != nullptr && !h->rong()) {
+    if (hang_cho_.co_nguoi_cho(p->ma_tai_lieu)) {
         return KetQua::CoNguoiCho;
     }
     // Đổi khóa của MC2: gỡ ra rồi chèn lại đúng chỗ mới.
@@ -190,28 +183,32 @@ KetQua ThuVien::dat_truoc(const std::string& ma_tai_lieu, const std::string& ma_
     if (tl->so_ban_con > 0) {
         return KetQua::ConBan;
     }
-    HangCho* h = hang_cho_.tim(ma_tai_lieu);
-    if (h == nullptr) {
-        h = hang_cho_.them(ma_tai_lieu, HangCho());
-    }
-    return h->vao(ma_thanh_vien) ? KetQua::ThanhCong : KetQua::DaTrongHangCho;
+    return hang_cho_.dat_truoc(ma_tai_lieu, ma_thanh_vien) == KetQuaDatTruoc::ThanhCong
+               ? KetQua::ThanhCong
+               : KetQua::DaTrongHangCho;
 }
 
 KetQua ThuVien::huy_dat_truoc(const std::string& ma_tai_lieu, const std::string& ma_thanh_vien) {
-    HangCho* h = hang_cho_.tim(ma_tai_lieu);
-    if (h == nullptr || !h->huy(ma_thanh_vien)) {
+    if (!hang_cho_.huy_dat_truoc(ma_tai_lieu, ma_thanh_vien)) {
         return tai_lieu_.tim(ma_tai_lieu) == nullptr ? KetQua::KhongCoTaiLieu
                                                      : KetQua::KhongTrongHangCho;
-    }
-    if (h->rong()) {
-        hang_cho_.xoa(ma_tai_lieu);
     }
     return KetQua::ThanhCong;
 }
 
 std::vector<std::string> ThuVien::hang_cho(const std::string& ma_tai_lieu) const {
-    const HangCho* h = hang_cho_.tim(ma_tai_lieu);
-    return h == nullptr ? std::vector<std::string>() : h->danh_sach();
+    std::vector<std::string> ds;
+    if (!hang_cho_.co_nguoi_cho(ma_tai_lieu)) {
+        return ds;
+    }
+    // HangCho chưa có hàm lấy riêng một tài liệu nên lọc từ danh sách chung:
+    // O(tổng số lượt chờ), chỉ dùng khi hiển thị.
+    for (const auto& cap : hang_cho_.xuat_tat_ca()) {
+        if (cap.first == ma_tai_lieu) {
+            ds.push_back(cap.second);
+        }
+    }
+    return ds;
 }
 
 std::vector<MucQuanTam> ThuVien::quan_tam_nhat(std::size_t k) const {
