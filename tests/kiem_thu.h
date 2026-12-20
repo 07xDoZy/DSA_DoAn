@@ -16,3 +16,4 @@ inline void ghi(bool dung, const char* bieu_thuc, const char* tep, int dong) {
 }  // namespace kiem_thu
 
 #define KIEM_TRA(bt) ::kiem_thu::ghi(static_cast<bool>(bt), #bt, __FILE__, __LINE__)
+
