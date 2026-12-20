@@ -46,3 +46,4 @@ private:
     std::size_t k_;
     DongNhoNhat dong_;
 };
+
