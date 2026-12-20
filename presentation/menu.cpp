@@ -79,6 +79,7 @@ const char* thong_bao(KetQua k) {
         case KetQua::KhongTrongHangCho: return "Thành viên này không có trong hàng chờ.";
         case KetQua::CoNguoiCho: return "Không gia hạn được: đang có người chờ tài liệu này.";
         case KetQua::QuaHan: return "Không gia hạn được: phiếu đã quá hạn.";
+        case KetQua::DangMuon: return "Thành viên này đang mượn tài liệu này, không cần đặt trước.";
     }
     return "";
 }

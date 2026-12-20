@@ -183,6 +183,18 @@ KetQua ThuVien::dat_truoc(const std::string& ma_tai_lieu, const std::string& ma_
     if (tl->so_ban_con > 0) {
         return KetQua::ConBan;
     }
+    // Đang giữ một bản của tài liệu này thì không được xếp hàng chờ chính nó.
+    // Chỉ quét khi tài liệu đã hết bản, nên hiếm khi chạy; chi phí O(số phiếu) mỗi lần.
+    // Nếu sau này thao tác này thành điểm nóng, thêm chỉ mục "tài liệu -> phiếu đang mượn".
+    bool dang_muon = false;
+    phieu_.duyet([&](const std::string&, const PhieuMuon& p) {
+        if (!p.da_tra() && p.ma_tai_lieu == ma_tai_lieu && p.ma_thanh_vien == ma_thanh_vien) {
+            dang_muon = true;
+        }
+    });
+    if (dang_muon) {
+        return KetQua::DangMuon;
+    }
     return hang_cho_.dat_truoc(ma_tai_lieu, ma_thanh_vien) == KetQuaDatTruoc::ThanhCong
                ? KetQua::ThanhCong
                : KetQua::DaTrongHangCho;
