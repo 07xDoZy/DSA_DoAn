@@ -31,3 +31,4 @@ int main() {
               << (kiem_thu::so_sai() == 0 ? "TAT CA TEST DAT\n" : "CO TEST BI SAI\n");
     return kiem_thu::so_sai() == 0 ? 0 : 1;
 }
+
