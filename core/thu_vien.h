@@ -32,6 +32,7 @@ enum class KetQua {
     KhongTrongHangCho,
     CoNguoiCho,       // không cho gia hạn vì có người đang chờ
     QuaHan,           // không cho gia hạn phiếu đã quá hạn
+    DangMuon,         // đặt trước tài liệu mà chính người đó đang mượn
 };
 
 // Thời điểm của một thao tác, do tầng giao diện đưa vào.
