@@ -100,4 +100,21 @@ void test_thu_vien() {
     tv2.hoan_tat_nap();
     PhieuMuon moi;
     KIEM_TRA(tv2.muon("A", "TV2", {20261201, 1}, &moi) == KetQua::ThanhCong && moi.ma_phieu == "P0000042");
+
+    // Nhiều tài liệu cùng có người chờ: không lẫn hàng, duyệt ra đúng thứ tự để lưu
+    ThuVien tv3;
+    for (const char* ma : {"A", "B", "C"}) {
+        tv3.them_tai_lieu(tai_lieu(ma, 1));
+    }
+    tv3.nap_hang_cho("A", "TV2"); tv3.nap_hang_cho("B", "TV9"); tv3.nap_hang_cho("A", "TV1");
+    KIEM_TRA(tv3.nap_hang_cho("A", "TV2") == KetQua::DaTrongHangCho);
+    KIEM_TRA(tv3.nap_hang_cho("X", "TV2") == KetQua::KhongCoTaiLieu);
+    KIEM_TRA(tv3.hang_cho("A") == (std::vector<std::string>{"TV2", "TV1"}));
+    KIEM_TRA(tv3.hang_cho("B") == (std::vector<std::string>{"TV9"}) && tv3.hang_cho("C").empty());
+    int so_hang = 0, dung = 0;
+    tv3.duyet_hang_cho([&](const std::string& ma, const std::vector<std::string>& ds) {
+        ++so_hang;
+        dung += ds == tv3.hang_cho(ma);
+    });
+    KIEM_TRA(so_hang == 2 && dung == 2);
 }

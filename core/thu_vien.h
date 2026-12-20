@@ -4,7 +4,7 @@
 //   tai_lieu_  (MC1, bảng băm)   mã tài liệu -> bản ghi, kèm số bản còn và lượt mượn (YC5)
 //   phieu_     (bảng băm)        mã phiếu -> phiếu, để trả/gia hạn theo mã phiếu
 //   han_tra_   (MC2, mảng sắp)   phiếu chưa trả theo (hạn trả, mã phiếu)
-//   hang_cho_  (YC3)             mã tài liệu -> hàng chờ của tài liệu đó
+//   hang_cho_  (YC3)             hàng chờ của mọi tài liệu, lớp HangCho tự tra theo mã
 //   gan_day_   (YC4)             N tài liệu vừa mượn/trả
 #pragma once
 
@@ -89,7 +89,16 @@ public:
     }
     template <class F>
     void duyet_hang_cho(F f) const {
-        hang_cho_.duyet([&](const std::string& ma, const HangCho& h) { f(ma, h.danh_sach()); });
+        // xuat_tat_ca() trả các cặp của cùng một tài liệu nằm liền nhau, đúng thứ tự hàng.
+        const auto cap = hang_cho_.xuat_tat_ca();
+        for (std::size_t i = 0; i < cap.size();) {
+            const std::string& ma = cap[i].first;
+            std::vector<std::string> ds;
+            for (; i < cap.size() && cap[i].first == ma; ++i) {
+                ds.push_back(cap[i].second);
+            }
+            f(ma, ds);
+        }
     }
 
     std::size_t so_tai_lieu() const { return tai_lieu_.so_luong(); }
@@ -102,7 +111,7 @@ private:
 
     BangBam<TaiLieu> tai_lieu_;
     BangBam<PhieuMuon> phieu_;
-    BangBam<HangCho> hang_cho_;
+    HangCho hang_cho_;
     DanhMucHanTra han_tra_;
     std::vector<MucHanTra> cho_nap_;  // phiếu chưa trả đọc từ file, chờ hoan_tat_nap()
     DanhSachGanDay gan_day_;
