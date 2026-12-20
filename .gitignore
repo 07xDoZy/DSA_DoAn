@@ -1,0 +1,9 @@
+build*/
+.vs/
+.vscode/
+x64/
+*.exe
+*.obj
+~$*
+du_lieu/
+docs/
