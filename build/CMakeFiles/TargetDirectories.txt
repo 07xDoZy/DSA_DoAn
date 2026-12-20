@@ -1,7 +1,0 @@
-D:/DSA_GITHUB/build/CMakeFiles/thu_vien_loi.dir
-D:/DSA_GITHUB/build/CMakeFiles/thu_vien.dir
-D:/DSA_GITHUB/build/CMakeFiles/chay_test.dir
-D:/DSA_GITHUB/build/CMakeFiles/sinh_du_lieu.dir
-D:/DSA_GITHUB/build/CMakeFiles/do_hieu_nang.dir
-D:/DSA_GITHUB/build/CMakeFiles/edit_cache.dir
-D:/DSA_GITHUB/build/CMakeFiles/rebuild_cache.dir
