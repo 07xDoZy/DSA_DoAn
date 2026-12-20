@@ -40,3 +40,4 @@ void test_quan_tam() {
     }
     KIEM_TRA(sai == 0);
 }
+
