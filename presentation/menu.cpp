@@ -4,6 +4,7 @@
 #include <istream>
 #include <ostream>
 #include <string>
+#include <vector>
 
 #include "core/thu_vien.h"
 #include "persistence/luu_tru.h"
@@ -101,8 +102,26 @@ void tra_cuu(std::istream& vao, std::ostream& ra, const ThuVien& tv) {
        << " lượt | " << tv.hang_cho(ma).size() << " người đang chờ\n";
 }
 
+void in_danh_sach_phieu(std::ostream& ra, const std::vector<const PhieuMuon*>& ds) {
+    const std::size_t toi_da = 30;
+    for (std::size_t i = 0; i < ds.size() && i < toi_da; ++i) {
+        in_phieu(ra, *ds[i]);
+    }
+    if (ds.size() > toi_da) {
+        ra << "  ... và " << ds.size() - toi_da << " phiếu nữa.\n";
+    }
+}
+
 void theo_han_tra(std::istream& vao, std::ostream& ra, const ThuVien& tv) {
-    const int tu = ngay::doc(hoi(vao, ra, "Từ ngày (dd/mm/yyyy): "));
+    const std::string dau = hoi(vao, ra, "Từ ngày (dd/mm/yyyy, Enter = xem phiếu quá hạn): ");
+    if (dau.empty()) {
+        // Quá hạn nghĩa là hạn trả trước hôm nay: vẫn là một khoảng của MC2.
+        const auto qua_han = tv.phieu_trong_khoang(0, ngay::cong(bay_gio().ngay, -1));
+        ra << qua_han.size() << " phiếu đã quá hạn, quá hạn lâu nhất trước:\n";
+        in_danh_sach_phieu(ra, qua_han);
+        return;
+    }
+    const int tu = ngay::doc(dau);
     const int den = ngay::doc(hoi(vao, ra, "Đến ngày (dd/mm/yyyy): "));
     if (tu < 0 || den < 0) {
         ra << "Ngày không hợp lệ.\n";
@@ -115,13 +134,7 @@ void theo_han_tra(std::istream& vao, std::ostream& ra, const ThuVien& tv) {
     const auto ds = tv.phieu_trong_khoang(tu, den);
     ra << ds.size() << " phiếu chưa trả có hạn từ " << ngay::viet(tu) << " đến "
        << ngay::viet(den) << ":\n";
-    const std::size_t toi_da = 30;
-    for (std::size_t i = 0; i < ds.size() && i < toi_da; ++i) {
-        in_phieu(ra, *ds[i]);
-    }
-    if (ds.size() > toi_da) {
-        ra << "  ... và " << ds.size() - toi_da << " phiếu nữa.\n";
-    }
+    in_danh_sach_phieu(ra, ds);
 }
 
 void muon(std::istream& vao, std::ostream& ra, ThuVien& tv) {
