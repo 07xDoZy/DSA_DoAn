@@ -19,6 +19,7 @@ Cặp yêu cầu xung đột: **MC1 và YC5** (giải thích trong `core/quan_ta
 | Thư mục | Tầng | Nội dung | Người phụ trách |
 |---|---|---|---|
 | `presentation/` | Giao diện | Menu dòng lệnh: chỉ nhận input và in kết quả | TV4 |
+| `presentation/web/` | Giao diện | Trang web: máy chủ C++ nhỏ chạy trên máy, gọi cùng lớp `ThuVien` với menu | TV4 |
 | `core/` | DSA Core | Các cấu trúc dữ liệu; `thu_vien.*` ghép chúng lại và giữ đồng bộ | Cả nhóm; ghép nối: TV4 |
 | `persistence/` | Lưu trữ | Chỉ nạp CSV khi khởi động và ghi ra khi lưu | TV3 |
 | `tests/` | | Test tự động cho từng phần và cho phần ghép nối | Mỗi người test phần mình; khung test: TV5 |
@@ -50,6 +51,12 @@ build/Release/do_hieu_nang                     # đo ở mốc 10.000 và 100.00
 ```
 
 Với g++, các chương trình nằm ngay trong `build/`.
+
+### Giao diện web
+
+Trên Windows, bấm đúp `chay_web.bat`: file này tự build và tạo dữ liệu mẫu nếu chưa có (lần đầu mất 1 đến 2 phút), rồi mở trang web. Khi code C++ thay đổi thì build lại trước. Hoặc chạy `build/Release/thu_vien_web` và mở http://127.0.0.1:8080/. Không cần mạng.
+
+Vùng màu hồng là chức năng, vùng màu mint cho thấy cấu trúc dữ liệu đang chạy bên trong: ô băm, các bước tìm nhị phân, hàng chờ, danh sách liên kết, đống. Kết quả đều do lõi C++ trả về. Không mở menu và trang web cùng lúc trên một thư mục dữ liệu: bên lưu sau sẽ ghi đè bên lưu trước.
 
 ## Quy tắc làm việc
 
