@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thư viện DSA</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd0de'/%3E%3Crect x='7' y='7' width='5' height='18' rx='1' fill='%23c2255c'/%3E%3Crect x='13.5' y='10' width='5' height='15' rx='1' fill='%235fd0ad'/%3E%3Crect x='20' y='5' width='5' height='20' rx='1' fill='%23f783ac'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="bo-qua" href="#trang">Đến nội dung chính</a>
+<aside>
+  <a class="ten" href="#tong-quan">Thư viện DSA</a>
+  <nav id="dieu-huong" aria-label="Chức năng"></nav>
+  <div class="luu">
+    <p id="trang-thai" role="status">Đang tải dữ liệu</p>
+    <button id="nut-luu" data-viec="luu">Lưu ra file CSV</button>
+    <button id="nut-nap" class="phu" data-viec="nap-lai">Nạp lại từ file</button>
+  </div>
+</aside>
+<main id="trang" tabindex="-1"></main>
+<div id="tin" role="status" aria-live="polite"></div>
+<dialog id="hop"></dialog>
+<noscript>Trang này cần JavaScript.</noscript>
+<script src="/app.js"></script>
+</body>
+</html>

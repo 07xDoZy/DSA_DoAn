@@ -106,6 +106,10 @@ public:
     std::size_t so_phieu() const { return phieu_.so_luong(); }
     std::size_t so_phieu_chua_tra() const { return han_tra_.so_luong() + cho_nap_.size(); }
 
+    // Số liệu về bảng băm tài liệu, để giao diện web minh họa MC1.
+    std::size_t so_o_tai_lieu() const { return tai_lieu_.so_o(); }
+    std::size_t chuoi_dai_nhat_tai_lieu() const { return tai_lieu_.chuoi_dai_nhat(); }
+
 private:
     std::string tao_ma_phieu();
     void cho_muon(TaiLieu& tl, const std::string& ma_thanh_vien, LucNay luc, PhieuMuon* ra);
