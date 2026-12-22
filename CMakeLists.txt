@@ -24,3 +24,12 @@ add_executable(do_hieu_nang tools/do_hieu_nang.cpp)   # đo hiệu năng (chạy
 foreach(t thu_vien chay_test sinh_du_lieu do_hieu_nang)
   target_link_libraries(${t} thu_vien_loi)
 endforeach()
+
+# Giao diện web: máy chủ nhỏ chạy trên máy, gọi cùng lớp ThuVien với menu dòng lệnh
+find_package(Threads REQUIRED)
+file(GLOB GIAO_DIEN_WEB CONFIGURE_DEPENDS presentation/web/*.cpp)
+add_executable(thu_vien_web ${GIAO_DIEN_WEB})
+target_link_libraries(thu_vien_web thu_vien_loi Threads::Threads)
+if(WIN32)
+  target_link_libraries(thu_vien_web ws2_32 shell32)
+endif()
